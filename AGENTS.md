@@ -25,7 +25,7 @@ dotnet build EasyAuthDevProxy.slnx -c Debug
 dotnet test EasyAuthDevProxy.slnx -c Release
 ```
 
-Requires the .NET 10 SDK. `Alanta.Aspire.Hosting.EasyAuthProxy.csproj` and `AspireDemo.AppHost.csproj`
+Requires the .NET 10 SDK; running the AppHost also requires the Aspire 17 CLI. `Alanta.Aspire.Hosting.EasyAuthProxy.csproj` and `AspireDemo.AppHost.csproj`
 both trigger a `dotnet publish` of `EasyAuthDevProxy` as part of their own build (see the packaging
 doc) — expect a nested restore/build line for it in the output; that's expected, not a duplicate
 build bug.
@@ -53,9 +53,8 @@ aspire logs easyauth     # the proxy's own stdout/stderr, including startup exce
 aspire stop
 ```
 
-Plain `dotnet run` also starts the AppHost but doesn't register it with the `aspire` CLI, so
-`aspire describe`/`logs`/`stop` won't find it afterwards — prefer `aspire run` when you'll need
-those.
+Plain `dotnet run` works too: since Aspire 17 it goes through the `aspire` CLI, so the AppHost
+shows up in `aspire ps` like one started with `aspire run`.
 
 ## CI
 
@@ -72,6 +71,14 @@ push --tags` on `main`.
 
 ## Conventions / things not to relearn the hard way
 
+- **The repo stays on .NET 10 for now**, which is also the minimum Aspire 17 supports.
+  `.github/dependabot.yml` therefore ignores major updates of `Microsoft.AspNetCore.*` and
+  `Microsoft.Extensions.*`, whose major version follows .NET. Remove those ignores when moving to
+  a newer .NET.
+- **The demo AppHost doesn't use `Aspire.AppHost.Sdk` or `AddProject<T>()`**; Aspire 17 made both
+  obsolete (ASPIRE012 / CS0618). It references `Aspire.Hosting.AppHost` and
+  `Aspire.Hosting.Dotnet`, and adds projects by path with `AddDotnetProject`. Keep all
+  `Aspire.Hosting*` versions in `Directory.Packages.props` the same.
 - **`AddEasyAuthProxy()` defaults to running the proxy as a plain .NET process, not a container.**
   `AddEasyAuthProxyContainer()` is the explicit opt-in for container-based execution. Don't assume
   older docs/commits describing "the container resource" as the default are still accurate — check

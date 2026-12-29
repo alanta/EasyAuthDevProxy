@@ -24,6 +24,16 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # These packages' major version follows the .NET version, and this repo stays on
+      # .NET 10 for now. 10.x minor and patch updates still come through. Remove these
+      # entries when moving to a newer .NET.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       # Split by update type so a major bump - notably Aspire.Hosting, whose certificate
       # APIs this package calls while they're still marked experimental - arrives as its

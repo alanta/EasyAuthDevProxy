@@ -12,7 +12,7 @@ Read more about the motivation behind this project in the [launch blog post](htt
 
 ### Features
 
-* **Easy Aspire Integration** - Fluent API for seamless integration with .NET Aspire applications
+* **Easy Aspire Integration** - Fluent API for seamless integration with Aspire applications
 * Run your container app with EasyAuth enabled in local development
 * Simulate login, similar to what [SWA CLI](https://azure.github.io/static-web-apps-cli/) enables for Azure Static WebApps
 * Run your app in a container or `dotnet run` it (or whatever platform your app runs in)
@@ -36,7 +36,7 @@ Read more about the motivation behind this project in the [launch blog post](htt
 
 ### Aspire Integration (Recommended)
 
-The easiest way to use EasyAuth Dev Proxy is through the [`Alanta.Aspire.Hosting.EasyAuthProxy`](https://www.nuget.org/packages/Alanta.Aspire.Hosting.EasyAuthProxy) NuGet package, which adds a fluent API to your Aspire AppHost. See the [package README](Alanta.Aspire.Hosting.EasyAuthProxy/README.md) for usage instructions.
+The easiest way to use EasyAuth Dev Proxy is through the [`Alanta.Aspire.Hosting.EasyAuthProxy`](https://www.nuget.org/packages/Alanta.Aspire.Hosting.EasyAuthProxy) NuGet package, which adds a fluent API to your Aspire AppHost. It requires Aspire 17.0.2 or later, on .NET 10 or later. See the [package README](Alanta.Aspire.Hosting.EasyAuthProxy/README.md) for usage instructions.
 
 ### Running from source
 

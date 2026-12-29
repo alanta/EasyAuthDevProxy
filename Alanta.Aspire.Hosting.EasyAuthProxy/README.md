@@ -21,7 +21,7 @@ Or, for local development against this repo:
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 
-var catalogService = builder.AddProject<Projects.CatalogService>("catalog");
+var catalogService = builder.AddDotnetProject("catalog", "../CatalogService/CatalogService.csproj");
 
 // Add EasyAuth proxy with fluent configuration
 var easyAuthProxy = builder.AddEasyAuthProxy("easyauth")
@@ -30,6 +30,10 @@ var easyAuthProxy = builder.AddEasyAuthProxy("easyauth")
 
 builder.Build().Run();
 ```
+
+`AddDotnetProject` comes from the `Aspire.Hosting.Dotnet` package and replaces
+`AddProject<Projects.CatalogService>("catalog")`, which Aspire 17 marks obsolete. The proxy accepts
+either as a backend, so you don't have to migrate your AppHost to use it.
 
 ### API Reference
 
@@ -41,6 +45,16 @@ way to add it: the proxy binaries are bundled inside this package, so it only ne
 #### `AddEasyAuthProxyContainer(string name)`
 Adds the proxy as a container resource instead, pulled from `ghcr.io/alanta/easyauthdevproxy`.
 Use this if you specifically want container-based isolation; it requires Docker or Podman.
+
+> ⚠️ **On Podman 4.x the container stays on "Starting".** Aspire's container tunnel needs
+> `podman network inspect` to list the containers on a network, which Podman only does since 5.0.
+> Ubuntu 24.04 and Linux Mint 22 ship Podman 4.9. Use Podman 5.0 or later, or turn the tunnel off:
+>
+> ```shell
+> ASPIRE_ENABLE_CONTAINER_TUNNEL=false aspire run
+> ```
+>
+> `AddEasyAuthProxy` doesn't use a container and isn't affected.
 
 #### `WithBackend<TResource>(IResourceBuilder<TResource> backend)`
 Configures the proxy to forward requests to the specified backend service using Aspire's service discovery.
@@ -85,7 +99,7 @@ var easyAuthProxy = builder.AddEasyAuthProxy("easyauth")
 ```
 
 > ℹ️ `WithHttpsCertificate` / `WithHttpsDeveloperCertificate` are still marked experimental in
-> Aspire 13.6, so calling them from your AppHost needs
+> Aspire 17.0, so calling them from your AppHost needs
 > `#pragma warning disable ASPIRECERTIFICATES001` (or `<NoWarn>ASPIRECERTIFICATES001</NoWarn>`).
 > Nothing extra is needed if you stick with the default developer certificate.
 
@@ -119,8 +133,8 @@ Outside `Development` the setting defaults to `false` and has to be switched on 
 ## Requirements
 
 - .NET 10.0 runtime (for `AddEasyAuthProxy`) - already true for anyone running an Aspire AppHost
-- Aspire 13.6.5+
-- Docker or Podman, only if you opt into `AddEasyAuthProxyContainer`
+- Aspire 17.0.2+, including the Aspire 17 CLI, which C# AppHosts now require
+- Docker or Podman 5.0+, only if you opt into `AddEasyAuthProxyContainer` (Podman 4.x needs a [workaround](#addeasyauthproxycontainerstring-name))
 
 ## Third-party notices
 
