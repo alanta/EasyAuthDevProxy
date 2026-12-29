@@ -4,7 +4,7 @@ using Shouldly;
 
 namespace Alanta.Aspire.Hosting.EasyAuthProxy.Tests;
 
-// ASPIRECERTIFICATES001: the certificate configuration APIs are still experimental in Aspire 13.6.
+// ASPIRECERTIFICATES001: the certificate configuration APIs are still experimental in Aspire 17.0.
 #pragma warning disable ASPIRECERTIFICATES001
 
 public class When_supplying_a_certificate

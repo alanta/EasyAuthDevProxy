@@ -21,7 +21,7 @@ Or, for local development against this repo:
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 
-var catalogService = builder.AddProject<Projects.CatalogService>("catalog");
+var catalogService = builder.AddDotnetProject("catalog", "../CatalogService/CatalogService.csproj");
 
 // Add EasyAuth proxy with fluent configuration
 var easyAuthProxy = builder.AddEasyAuthProxy("easyauth")
@@ -30,6 +30,10 @@ var easyAuthProxy = builder.AddEasyAuthProxy("easyauth")
 
 builder.Build().Run();
 ```
+
+`AddDotnetProject` comes from the `Aspire.Hosting.Dotnet` package and replaces
+`AddProject<Projects.CatalogService>("catalog")`, which Aspire 17 marks obsolete. The proxy accepts
+either as a backend, so you don't have to migrate your AppHost to use it.
 
 ### API Reference
 
@@ -85,7 +89,7 @@ var easyAuthProxy = builder.AddEasyAuthProxy("easyauth")
 ```
 
 > ℹ️ `WithHttpsCertificate` / `WithHttpsDeveloperCertificate` are still marked experimental in
-> Aspire 13.6, so calling them from your AppHost needs
+> Aspire 17.0, so calling them from your AppHost needs
 > `#pragma warning disable ASPIRECERTIFICATES001` (or `<NoWarn>ASPIRECERTIFICATES001</NoWarn>`).
 > Nothing extra is needed if you stick with the default developer certificate.
 
@@ -119,7 +123,7 @@ Outside `Development` the setting defaults to `false` and has to be switched on 
 ## Requirements
 
 - .NET 10.0 runtime (for `AddEasyAuthProxy`) - already true for anyone running an Aspire AppHost
-- Aspire 13.6.5+
+- Aspire 17.0.2+, including the Aspire 17 CLI, which C# AppHosts now require
 - Docker or Podman, only if you opt into `AddEasyAuthProxyContainer`
 
 ## Third-party notices

@@ -144,8 +144,7 @@ Version drift is a security problem, not just a tidiness one: it means a patched
 one project silently coexists with a vulnerable one in another, and neither an audit nor a
 scanner report tells you which is deployed.
 
-Aspire packages are the documented exception — they come implicitly from
-`Aspire.AppHost.Sdk` and are versioned by the `Sdk` attribute in `AppHost.csproj`.
+This includes the Aspire packages. Keep all `Aspire.Hosting*` entries on the same version.
 
 ### 2.3 Responding to a vulnerability report
 
