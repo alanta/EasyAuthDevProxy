@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
- <Sdk Name="Aspire.AppHost.Sdk" Version="13.5.0" />
+ <Sdk Name="Aspire.AppHost.Sdk" Version="13.6.5" />
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,6 +10,10 @@
     <IsAspireHost>true</IsAspireHost>
     <UserSecretsId>515f2fd8-e8d4-4b2e-aa3c-28a1b2c9362b</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\AspireDemo.App\AspireDemo.App.csproj" />
