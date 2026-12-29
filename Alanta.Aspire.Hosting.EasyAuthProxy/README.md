@@ -46,6 +46,16 @@ way to add it: the proxy binaries are bundled inside this package, so it only ne
 Adds the proxy as a container resource instead, pulled from `ghcr.io/alanta/easyauthdevproxy`.
 Use this if you specifically want container-based isolation; it requires Docker or Podman.
 
+> ⚠️ **On Podman 4.x the container stays on "Starting".** Aspire's container tunnel needs
+> `podman network inspect` to list the containers on a network, which Podman only does since 5.0.
+> Ubuntu 24.04 and Linux Mint 22 ship Podman 4.9. Use Podman 5.0 or later, or turn the tunnel off:
+>
+> ```shell
+> ASPIRE_ENABLE_CONTAINER_TUNNEL=false aspire run
+> ```
+>
+> `AddEasyAuthProxy` doesn't use a container and isn't affected.
+
 #### `WithBackend<TResource>(IResourceBuilder<TResource> backend)`
 Configures the proxy to forward requests to the specified backend service using Aspire's service discovery.
 Works with both `AddEasyAuthProxy` and `AddEasyAuthProxyContainer`.
@@ -124,7 +134,7 @@ Outside `Development` the setting defaults to `false` and has to be switched on 
 
 - .NET 10.0 runtime (for `AddEasyAuthProxy`) - already true for anyone running an Aspire AppHost
 - Aspire 17.0.2+, including the Aspire 17 CLI, which C# AppHosts now require
-- Docker or Podman, only if you opt into `AddEasyAuthProxyContainer`
+- Docker or Podman 5.0+, only if you opt into `AddEasyAuthProxyContainer` (Podman 4.x needs a [workaround](#addeasyauthproxycontainerstring-name))
 
 ## Third-party notices
 
